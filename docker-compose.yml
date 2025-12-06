@@ -1,0 +1,75 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: travel-planner-backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      # API Keys
+      - PYTHONUNBUFFERED=1
+      - AVIASALES_API_KEY=${AVIASALES_API_KEY}
+      - AVIASALES_ORG_ID=${AVIASALES_ORG_ID}
+      - AVIASALES_MARKER=${AVIASALES_MARKER:-687569}
+      - APIFY_TOKEN=${APIFY_TOKEN}
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+      # LLM Configuration
+      - LITELLM_BASE_URL=${LITELLM_BASE_URL:-http://localhost:34000/v1}
+      - LITELLM_API_KEY=${LITELLM_API_KEY}
+      - MODEL_NAME=${MODEL_NAME:-qwen3-32b}
+      # Database
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+      # Application Settings
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ENVIRONMENT=${ENVIRONMENT:-production}
+      - DEBUG=${DEBUG:-false}
+      # Timeouts
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-120}
+      - TOOL_TIMEOUT=${TOOL_TIMEOUT:-30}
+      - AGENT_TIMEOUT=${AGENT_TIMEOUT:-60}
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - travel-planner-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: travel-planner-chromadb
+    ports:
+      - "${CHROMA_PORT:-8001}:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - ANONYMIZED_TELEMETRY=false
+      - IS_PERSISTENT=TRUE
+      - PERSIST_DIRECTORY=/chroma/chroma
+    restart: unless-stopped
+    networks:
+      - travel-planner-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/heartbeat"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  chroma_data:
+    driver: local
+
+networks:
+  travel-planner-network:
+    driver: bridge

@@ -1,0 +1,147 @@
+{
+  "started": "2025-12-06T05:00:23.517896",
+  "tests": {
+    "aviasales": {
+      "status": "passed",
+      "data": [
+        {
+          "route": "Москва → Бангкок",
+          "flights": 1,
+          "min_price": 244
+        },
+        {
+          "route": "Бангкок → Пхукет",
+          "flights": 1,
+          "min_price": 22
+        }
+      ]
+    },
+    "weather": {
+      "status": "passed",
+      "data": {
+        "Bangkok": {
+          "temp": 25.0,
+          "condition": "Clouds",
+          "humidity": 86
+        },
+        "Phuket": {
+          "temp": 25.1,
+          "condition": "Clouds",
+          "humidity": 80
+        },
+        "Rome": {
+          "temp": 10.2,
+          "condition": "Clear",
+          "humidity": 82
+        },
+        "Hanoi": {
+          "temp": 18.0,
+          "condition": "Clouds",
+          "humidity": 77
+        }
+      }
+    },
+    "route_optimizer": {
+      "status": "passed",
+      "data": null
+    },
+    "booking": {
+      "status": "passed",
+      "data": {
+        "hotels": 5,
+        "sample": [
+          {
+            "source": "booking",
+            "id": "",
+            "name": "Pillow & Paper",
+            "type": "guest_house",
+            "address": {
+              "full": "68 Nakhon Sawan Road, 10100 Bangkok, Thailand",
+              "country": "th",
+              "city": "Bangkok"
+            },
+            "city": "",
+            "rating": 10.0,
+            "review_count": 0,
+            "stars": 0,
+            "price_per_night": 356.0274313708802,
+            "currency": "USD",
+            "amenities": [],
+            "image_url": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/758874325.jpg?k=1136af8f10dc89a950a3fd68a44903bc0884fff3406f4d6d25e009c8e6b0de9a&o=",
+            "url": "https://www.booking.com/hotel/th/pillow-amp-paper.en-gb.html?checkin=2026-03-10&checkout=2026-03-15&selected_currency=USD&lang=en-gb&group_adults=2&group_children=0&no_rooms=1&soz=1&lang_changed=1&explicit_lang_change=1&explicit_curr_change=1",
+            "distance_from_center": "",
+            "free_cancellation": false,
+            "breakfast_included": false,
+            "latitude": 0.0,
+            "longitude": 0.0
+          },
+          {
+            "source": "booking",
+            "id": "",
+            "name": "Old Capital Bike Inn - SHA Certified",
+            "type": "hotel",
+            "address": {
+              "full": "609 Pra Sumen Road, Pra Nakhon, Bangkok, Phra Nakhon, 10200 Bangkok, Thailand",
+              "country": "th",
+              "city": "Bangkok"
+            },
+            "city": "",
+            "rating": 9.5,
+            "review_count": 0,
+            "stars": 3,
+            "price_per_night": 843.222866896186,
+            "currency": "USD",
+            "amenities": [],
+            "image_url": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/327557305.jpg?k=120bf983490bc3891e61d1c7ee6971f9710c44c7ce9735b8c9c61d8bc7c73f55&o=",
+            "url": "https://www.booking.com/hotel/th/old-bangkok-inn.en-gb.html?checkin=2026-03-10&checkout=2026-03-15&selected_currency=USD&lang=en-gb&group_adults=2&group_children=0&no_rooms=1&soz=1&lang_changed=1&explicit_lang_change=1&explicit_curr_change=1",
+            "distance_from_center": "",
+            "free_cancellation": false,
+            "breakfast_included": false,
+            "latitude": 0.0,
+            "longitude": 0.0
+          },
+          {
+            "source": "booking",
+            "id": "",
+            "name": "Double B Hostel",
+            "type": "hostel",
+            "address": {
+              "full": "35 Nawa Alley Tanao  Rd. Khwaeng Sao Chingcha Khet Phra Nakhon, Phra Nakhon, 10200 Bangkok, Thailand",
+              "country": "th",
+              "city": "Bangkok"
+            },
+            "city": "",
+            "rating": 9.2,
+            "review_count": 0,
+            "stars": 3,
+            "price_per_night": 260.1,
+            "currency": "USD",
+            "amenities": [],
+            "image_url": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/513133480.jpg?k=d118b80ee8e50597db7236e21050ae48aeba813d1d36b3c09d79dd4c8b328361&o=",
+            "url": "https://www.booking.com/hotel/th/double-b-hostel.en-gb.html?checkin=2026-03-10&checkout=2026-03-15&selected_currency=USD&lang=en-gb&group_adults=2&group_children=0&no_rooms=1&soz=1&lang_changed=1&explicit_lang_change=1&explicit_curr_change=1",
+            "distance_from_center": "",
+            "free_cancellation": false,
+            "breakfast_included": false,
+            "latitude": 0.0,
+            "longitude": 0.0
+          }
+        ]
+      }
+    },
+    "airbnb": {
+      "status": "passed",
+      "data": {
+        "listings": 5
+      }
+    },
+    "single_city_llm": {
+      "status": "passed"
+    },
+    "multi_city_llm": {
+      "status": "passed"
+    }
+  },
+  "passed": 7,
+  "failed": 0,
+  "finished": "2025-12-06T05:02:37.433881"
+}
